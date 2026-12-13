@@ -127,7 +127,7 @@ The first command runs the existing 62 tests using the standard library. The sec
 
 Coverage includes snapshot rollback/recovery, full-row reconciliation and corruption detection, replay, batch/event collisions, late/out-of-order arrivals, tombstones, quarantine, transactional watermark, two concurrent same-batch writers, migration drift, SQL constraints, CLI exit codes and fail-fast orchestration. This is 80 tests across two commands, not 80 database integration tests.
 
-`reports/warehouse_verification.json` records counts, timestamp, duration and code hashes; connection errors are redacted to error type/SQLSTATE. `.github/workflows/ci.yml` runs synthetic-fixture checks against PostgreSQL 17 and uploads this report. The workflow is prepared locally; a hosted CI pass is not claimed until the repository is published and Actions actually runs.
+`reports/warehouse_verification.json` records counts, timestamp, duration and code hashes; connection errors are redacted to error type/SQLSTATE. `.github/workflows/ci.yml` runs synthetic-fixture checks against PostgreSQL 17 and uploads this report. The [first hosted CI run](https://github.com/m1hdat/reLens/actions/runs/49055072904) passed on commit `f72ce192475d6052ddc34c371a889cc9d3d951c6`. See [Actions](https://github.com/m1hdat/reLens/actions/workflows/ci.yml) for later runs.
 
 ## Portfolio explanation
 

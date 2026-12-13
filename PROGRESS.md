@@ -13,7 +13,7 @@ Cập nhật: 2026-12-13 (Asia/Saigon).
 - Bổ sung CLI incremental nguồn mô phỏng, hai batch ví dụ; replay không trùng, version mới thắng, late sequence vẫn được xử lý, delete tombstone, quarantine và watermark trong cùng transaction.
 - Thêm 18 test: 15 PostgreSQL thật trong database riêng tự tạo/xóa + 3 test orchestration. Cùng 62 test gốc, tổng 80 test qua hai lệnh. Có kiểm tra concurrent same-batch writers, rollback/recovery, migration drift, SQL constraints, corruption/lineage và CLI exit codes.
 - Sửa validation `operation` dạng list để vào quarantine thay vì ném exception.
-- Thêm `docs/WAREHOUSE.md`, runbook, data grain/keys, hợp đồng incremental, giới hạn, workflow CI dùng synthetic fixtures. Chưa chạy hosted CI; chưa khởi tạo Git repository hoặc publish.
+- Thêm `docs/WAREHOUSE.md`, runbook, data grain/keys, hợp đồng incremental, giới hạn, workflow CI dùng synthetic fixtures. Đã publish lên `m1hdat/reLens`, nhánh `feat/data-engineering-pipeline`; [hosted CI đầu tiên pass](https://github.com/m1hdat/reLens/actions/runs/49055072904) tại commit `f72ce192475d6052ddc34c371a889cc9d3d951c6`.
 - Evidence mới: `reports/warehouse_verification.json`, `reports/warehouse_quality_latest.json`, `reports/de_latest.json`. `reports/release_validation.json` vẫn là bằng chứng bàn giao file pipeline/dashboard trước nâng cấp, không được hiểu là chứng nhận cho các module warehouse mới.
 - Kiểm tra bản sao local không có corpus, generated data hoặc `.env`: cả 62 test gốc và 18 test bổ sung đều pass; tái sử dụng Python dependencies và PostgreSQL local qua biến môi trường. Đây chưa phải clean-machine hoặc hosted CI proof. Evidence: `reports/portable_verification.json`.
 
@@ -86,7 +86,7 @@ Mở http://127.0.0.1:8765. Dashboard kiểm tra dữ liệu lúc khởi động
 
 ## Bước tiếp theo theo hướng DE
 
-Chuẩn bị repository có thể tái lập từ checkout sạch: chạy CI PostgreSQL bằng synthetic fixtures và lưu kết quả hosted CI. Không đưa credentials hoặc corpus chưa rõ quyền phân phối vào repository. Workflow đã có; chưa có bằng chứng chạy trên GitHub. Câu hỏi bảo vệ: “Nếu một batch được giao lại, đến sai thứ tự hoặc job chết giữa transaction, bạn chứng minh dữ liệu vẫn đúng bằng cách nào?”
+Hosted CI đã chạy thành công từ Git checkout trên GitHub, dùng synthetic fixtures và PostgreSQL service, không cần corpus local. Bước DE tiếp theo là một bài kiểm tra backup/restore có thể tái lập: phục hồi vào database riêng rồi đối soát dữ liệu và lineage. Hoàn thành khi có script, tình huống lỗi và báo cáo thực thi. Câu hỏi bảo vệ: “Bạn đã chứng minh có thể phục hồi dữ liệu sau khi mất database như thế nào?”
 
 ## Nhánh AI tùy chọn sau này
 

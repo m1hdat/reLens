@@ -29,8 +29,8 @@ Không ghi: production, real-time stream, millions of records, exactly-once deli
 | Rollback, replay, late data and concurrency | `python -X utf8 scripts/verify_warehouse.py`; `reports/warehouse_verification.json` |
 | Existing file pipeline and dashboard assertions | `python -X utf8 -m unittest discover -s tests -q` |
 | Corpus-free test execution | `reports/portable_verification.json`; local installed dependencies/database reused |
-| Hosted CI | `.github/workflows/ci.yml` exists; execution on GitHub remains unverified |
+| Hosted CI | [First successful GitHub Actions run](https://github.com/m1hdat/reLens/actions/runs/49055072904), commit `f72ce192475d6052ddc34c371a889cc9d3d951c6`; see Actions for later revisions |
 
 ## Strongest remaining gap
 
-Tái lập từ Git checkout sạch và lưu kết quả GitHub Actions. Hoàn thành khi workflow chạy trên PostgreSQL service, không cần private corpus/credentials, upload được report và có run URL để người xem kiểm chứng. Sau đó mới cân nhắc thêm scheduler/alerting dựa trên nhu cầu vận hành cụ thể.
+Đã có hosted CI từ Git checkout với PostgreSQL service và synthetic fixtures. Khoảng trống tiếp theo là kiểm chứng backup/restore vào database riêng, kèm đối soát dữ liệu sau phục hồi. Chỉ ghi khả năng khôi phục sau khi bài kiểm tra đó thực sự chạy thành công.
