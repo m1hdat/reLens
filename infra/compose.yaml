@@ -1,0 +1,19 @@
+name: reviewlens-de
+services:
+  postgres:
+    image: postgres:17
+    environment:
+      POSTGRES_DB: reviewlens
+      POSTGRES_USER: reviewlens
+      POSTGRES_PASSWORD: ${REVIEWLENS_DB_PASSWORD:?Set REVIEWLENS_DB_PASSWORD for this local database}
+    ports:
+      - "127.0.0.1:15432:5432"
+    volumes:
+      - reviewlens_pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U reviewlens -d reviewlens"]
+      interval: 3s
+      timeout: 3s
+      retries: 20
+volumes:
+  reviewlens_pgdata:

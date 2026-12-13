@@ -1,0 +1,5 @@
+[
+  {"event_id":"e2","event_sequence":2,"source_review_id":"r2","source_version":1,"comment":"Camera bản cũ","n_star":3,"operation":"upsert"},
+  {"event_id":"e4","event_sequence":4,"source_review_id":"r1","source_version":2,"comment":"Đã xóa review","n_star":4,"operation":"delete"},
+  {"event_id":"e5","event_sequence":5,"source_review_id":"invalid","source_version":1,"comment":"","n_star":9,"operation":"upsert"}
+]

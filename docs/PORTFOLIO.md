@@ -1,0 +1,36 @@
+# ReviewLens VN: portfolio evidence
+
+## Positioning
+
+Dự án Data Engineering local cho review tiếng Việt: dữ liệu có truy vết, warehouse có transaction và các điều kiện lỗi được kiểm thử. Nhãn dashboard là annotation dataset. Incremental source là mô phỏng, chưa phải luồng khách hàng thật.
+
+## CV wording
+
+Chỉ sử dụng khi bạn có thể giải thích và trực tiếp tái chạy phần triển khai tương ứng:
+
+**ReviewLens VN — Python, PostgreSQL, SQL, Docker Compose**
+
+- Built a reproducible data pipeline for 11,122 Vietnamese reviews and 36,368 aspect annotations, with immutable source lineage, normalized PostgreSQL storage and reconciled SQL analytics marts.
+- Implemented transactional incremental ingestion with batch/event deduplication, version-aware late-arrival handling, tombstones and quarantine; verified rollback and concurrent same-batch delivery against real PostgreSQL.
+- Verified pipeline behavior through 80 automated tests across two suites; prepared a PostgreSQL CI workflow using synthetic fixtures and documented recovery procedures.
+
+Không ghi: production, real-time stream, millions of records, exactly-once delivery, deployed CI hoặc business impact khi chưa có bằng chứng. 80 test bao gồm 62 test gốc, 15 test PostgreSQL thật và 3 test orchestration.
+
+## Interview explanation
+
+“Tôi cần đưa annotation review vào pipeline phân tích mà vẫn truy ra nguồn và không làm dữ liệu nhân đôi khi chạy lại. Tôi tách snapshot benchmark bất biến khỏi nguồn incremental mô phỏng. Snapshot được gắn hash và đối soát toàn bộ record; incremental dùng khóa batch/event, source version và transaction để giữ current state, history và watermark nhất quán. Tôi chọn Python/PostgreSQL vì quy mô hiện tại chỉ khoảng 11 nghìn review. Tôi kiểm tra rollback giữa batch, hai writer giao cùng batch và event đến sai thứ tự trên PostgreSQL thật. Giới hạn hiện tại là chưa có nguồn incremental thật hoặc vận hành production.”
+
+## Evidence map
+
+| Claim | Evidence / reproduction |
+|---|---|
+| End-to-end run and explicit build lineage | `python -X utf8 scripts/run_de_pipeline.py`; `reports/de_latest.json` |
+| All SQL review/label fields match ingestion | `python -X utf8 scripts/warehouse_quality.py`; `reports/warehouse_quality_latest.json` |
+| Rollback, replay, late data and concurrency | `python -X utf8 scripts/verify_warehouse.py`; `reports/warehouse_verification.json` |
+| Existing file pipeline and dashboard assertions | `python -X utf8 -m unittest discover -s tests -q` |
+| Corpus-free test execution | `reports/portable_verification.json`; local installed dependencies/database reused |
+| Hosted CI | `.github/workflows/ci.yml` exists; execution on GitHub remains unverified |
+
+## Strongest remaining gap
+
+Tái lập từ Git checkout sạch và lưu kết quả GitHub Actions. Hoàn thành khi workflow chạy trên PostgreSQL service, không cần private corpus/credentials, upload được report và có run URL để người xem kiểm chứng. Sau đó mới cân nhắc thêm scheduler/alerting dựa trên nhu cầu vận hành cụ thể.

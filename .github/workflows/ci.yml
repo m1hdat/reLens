@@ -1,0 +1,33 @@
+name: Data pipeline checks
+on: [push, pull_request, workflow_dispatch]
+permissions:
+  contents: read
+jobs:
+  correctness:
+    runs-on: ubuntu-latest
+    services:
+      postgres:
+        image: postgres:17
+        env:
+          POSTGRES_USER: reviewlens
+          POSTGRES_PASSWORD: ci-only-password
+          POSTGRES_DB: reviewlens
+        ports: ['5432:5432']
+        options: >-
+          --health-cmd "pg_isready -U reviewlens -d reviewlens"
+          --health-interval 5s --health-timeout 5s --health-retries 12
+    env:
+      REVIEWLENS_DSN: postgresql://reviewlens:ci-only-password@127.0.0.1:5432/reviewlens
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: python -m pip install -r requirements-warehouse.txt
+      - run: python -X utf8 -m unittest discover -s tests -q
+      - run: python -X utf8 scripts/verify_warehouse.py
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: warehouse-verification
+          path: reports/warehouse_verification.json

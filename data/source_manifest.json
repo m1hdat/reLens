@@ -1,0 +1,43 @@
+{
+  "dataset_name": "UIT-ViSFD",
+  "files": [
+    {
+      "bytes": 2240007,
+      "path": "data/Train.csv",
+      "rows": 7786,
+      "sha256": "cd4426cfffdf574e2a46513692ddb0d343334fb4409b7850318dba479878eb7b",
+      "split": "Train"
+    },
+    {
+      "bytes": 309271,
+      "path": "data/Dev.csv",
+      "rows": 1112,
+      "sha256": "ab29bf9e7a2002013e8670c110685a1ea14eda3f87a575f01e9ccb4dd4d9da51",
+      "split": "Dev"
+    },
+    {
+      "bytes": 636268,
+      "path": "data/Test.csv",
+      "rows": 2224,
+      "sha256": "a30901f08b907f2a9df094626dbe96dcdfb01845fa7d152408aff20bc9785bd9",
+      "split": "Test"
+    },
+    {
+      "bytes": 2871919,
+      "path": "data/data-paper.pdf",
+      "sha256": "1c6f0bf3b16689fe10e17a9702bd66c2c9233a182d1c2a60bc80fef73129dc34"
+    }
+  ],
+  "local_snapshot_id": "sha256:25facc2f9d14a96e77b40c2fb1af71ffdcffe8ff853dd3c136fbab601968b198",
+  "manifest_version": 1,
+  "policy": "Existing CSV files are immutable source snapshots. Keep Train/Dev/Test assignments. Do not overwrite this manifest to hide source changes.",
+  "provenance": {
+    "collection_timestamp": null,
+    "license_file": null,
+    "license_note": "Paper states freely available for research; redistribution rights unverified.",
+    "official_version_verified": false,
+    "supplied_by": "user",
+    "upstream_release_or_commit": null,
+    "upstream_url": null
+  }
+}

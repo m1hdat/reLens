@@ -1,0 +1,40 @@
+{
+  "source": "data/data-paper.pdf; arXiv:2105.15079v2; page 6 Tables 2 and 3, manually transcribed and visually checked",
+  "sentiment_order": ["Positive", "Neutral", "Negative"],
+  "table3_printed_sentiment_totals": {
+    "Train": [13505, 2903, 7464], "Dev": [1924, 381, 1011], "Test": [3495, 817, 2210]
+  },
+  "table3_printed_aspect_totals": {
+    "BATTERY": 5122, "CAMERA": 3030, "DESIGN": 1963, "FEATURES": 3734,
+    "GENERAL": 6936, "PERFORMANCE": 5894, "PRICE": 2882, "SCREEN": 1339,
+    "SER&ACC": 2678, "STORAGE": 132
+  },
+  "splits": {
+    "Train": {"rows": 7786, "table2_aspects": 23597},
+    "Dev": {"rows": 1112, "table2_aspects": 3371},
+    "Test": {"rows": 2224, "table2_aspects": 6742}
+  },
+  "table3": {
+    "Train": {
+      "BATTERY": [2027, 349, 1228], "CAMERA": [1231, 288, 627],
+      "DESIGN": [999, 77, 302], "FEATURES": [785, 198, 1659],
+      "GENERAL": [3627, 290, 949], "PERFORMANCE": [2253, 391, 1496],
+      "PRICE": [609, 391, 316], "SCREEN": [514, 56, 379],
+      "SER&ACC": [1401, 107, 487], "STORAGE": [59, 107, 21]
+    },
+    "Dev": {
+      "BATTERY": [303, 51, 150], "CAMERA": [172, 36, 88],
+      "DESIGN": [135, 12, 40], "FEATURES": [115, 33, 233],
+      "GENERAL": [528, 34, 127], "PERFORMANCE": [327, 45, 210],
+      "PRICE": [72, 144, 36], "SCREEN": [62, 12, 47],
+      "SER&ACC": [199, 13, 78], "STORAGE": [11, 1, 2]
+    },
+    "Test": {
+      "BATTERY": [554, 92, 368], "CAMERA": [346, 71, 171],
+      "DESIGN": [274, 28, 96], "FEATURES": [200, 52, 459],
+      "GENERAL": [1004, 83, 294], "PERFORMANCE": [602, 116, 454],
+      "PRICE": [162, 328, 79], "SCREEN": [136, 17, 116],
+      "SER&ACC": [199, 27, 167], "STORAGE": [18, 3, 6]
+    }
+  }
+}

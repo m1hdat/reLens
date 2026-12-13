@@ -1,0 +1,4 @@
+[
+  {"event_id":"e1","event_sequence":1,"source_review_id":"r1","source_version":1,"comment":"Pin dùng ổn","n_star":4,"operation":"upsert"},
+  {"event_id":"e3","event_sequence":3,"source_review_id":"r2","source_version":2,"comment":"Camera đã được cập nhật","n_star":5,"operation":"upsert"}
+]

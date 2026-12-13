@@ -1,0 +1,24 @@
+__pycache__/
+*.py[cod]
+.venv/
+.env
+.env.*
+!.env.example
+tmp/
+data/warehouse/
+data/ingested/
+data/serving/
+reports/pipeline.lock
+reports/pipeline_runs/
+reports/de_runs/
+# Other reports may contain review excerpts; publish selected evidence only.
+reports/*
+!reports/warehouse_verification.json
+!reports/warehouse_quality_latest.json
+!reports/de_latest.json
+!reports/portable_verification.json
+# Local corpus distribution rights have not been confirmed.
+data/*.csv
+data/*.pdf
+output/
+*.log

@@ -1,0 +1,57 @@
+{
+  "duration_ms": 7476.514,
+  "finished_at": "2026-12-13T02:00:29.105543+00:00",
+  "ingestion_build_id": "27d71b17b9a099ea6a918cf9d0fb04cf9e5d50bf4415d86a45074d15155e76bd",
+  "run_id": "20261213T020021Z-2817d2522797",
+  "stages": [
+    {
+      "duration_ms": 5590.137,
+      "name": "file_pipeline",
+      "result": {
+        "outputs": {
+          "ingestion_build_id": "27d71b17b9a099ea6a918cf9d0fb04cf9e5d50bf4415d86a45074d15155e76bd",
+          "ingestion_directory": "data/ingested/v2/27d71b17b9a099ea6a918cf9d0fb04cf9e5d50bf4415d86a45074d15155e76bd",
+          "serving_directory": "data/serving/v1/6631623fa8a01ba443344fee43df99561080674ed03a2ecddeb1910fd3598ad4",
+          "serving_id": "6631623fa8a01ba443344fee43df99561080674ed03a2ecddeb1910fd3598ad4"
+        },
+        "run_id": "20261213T020021Z-9cf0298be573",
+        "status": "SUCCESS_WITH_WARNINGS"
+      },
+      "status": "SUCCEEDED"
+    },
+    {
+      "duration_ms": 910.502,
+      "name": "warehouse_load",
+      "result": {
+        "action": "REUSED_SNAPSHOT",
+        "full_row_verification": true,
+        "ingestion_build_id": "27d71b17b9a099ea6a918cf9d0fb04cf9e5d50bf4415d86a45074d15155e76bd",
+        "labels": 36368,
+        "representation_sha256": "ab4d423e17cfa034fbf5105e52186c9a5aa5d245012192f03f2fb6f337dc6cf8",
+        "reviews": 11122,
+        "snapshot_id": "sha256:25facc2f9d14a96e77b40c2fb1af71ffdcffe8ff853dd3c136fbab601968b198",
+        "source_audit_report_id": "sha256:e86e7f17f096dcd71c44e06f7b5020e61c1330ebddce098295fa597a4cdb681e",
+        "status": "SUCCESS"
+      },
+      "status": "SUCCEEDED"
+    },
+    {
+      "duration_ms": 959.82,
+      "name": "warehouse_quality",
+      "result": {
+        "aggregate_groups": 93,
+        "annotations": 36368,
+        "full_row_verification": true,
+        "ingestion_build_id": "27d71b17b9a099ea6a918cf9d0fb04cf9e5d50bf4415d86a45074d15155e76bd",
+        "mart_reconciliation": true,
+        "reviews": 11122,
+        "snapshot_id": "sha256:25facc2f9d14a96e77b40c2fb1af71ffdcffe8ff853dd3c136fbab601968b198",
+        "source_audit_status": "WARN",
+        "status": "PASSED"
+      },
+      "status": "SUCCEEDED"
+    }
+  ],
+  "started_at": "2026-12-13T02:00:21.628999+00:00",
+  "status": "SUCCESS_WITH_WARNINGS"
+}
