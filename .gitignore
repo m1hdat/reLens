@@ -17,8 +17,11 @@ reports/*
 !reports/warehouse_quality_latest.json
 !reports/de_latest.json
 !reports/portable_verification.json
+!reports/azure_local_verification.json
+!reports/azure_corpus_verification.json
 # Local corpus distribution rights have not been confirmed.
 data/*.csv
 data/*.pdf
 output/
 *.log
+azure/adf/parameters.local.json

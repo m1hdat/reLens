@@ -1,0 +1,3 @@
+# Local Spark runtime; Databricks supplies its own PySpark (do not reinstall it).
+pyspark==3.5.8
+pymssql==2.4.8

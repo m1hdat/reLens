@@ -1,0 +1,36 @@
+name: reviewlens-azure-local
+services:
+  sqlserver:
+    image: mcr.microsoft.com/mssql/server:2022-latest
+    environment:
+      ACCEPT_EULA: "Y"
+      MSSQL_PID: Developer
+      MSSQL_SA_PASSWORD: ${REVIEWLENS_SQLSERVER_PASSWORD:?Run scripts/setup_azure_local.py first}
+      MSSQL_MEMORY_LIMIT_MB: "2048"
+    ports:
+      - "127.0.0.1:11433:1433"
+    volumes:
+      - sqlserver_data:/var/opt/mssql
+    healthcheck:
+      test: ["CMD-SHELL", "SQLCMDPASSWORD=\"$$MSSQL_SA_PASSWORD\" /opt/mssql-tools18/bin/sqlcmd -S localhost -U sa -C -b -Q 'SELECT 1' >/dev/null"]
+      interval: 5s
+      timeout: 5s
+      retries: 40
+      start_period: 20s
+  runner:
+    build:
+      context: ..
+      dockerfile: infra/azure-local.Dockerfile
+    image: reviewlens-azure-local:dev
+    profiles: [tools]
+    environment:
+      REVIEWLENS_SQLSERVER_HOST: sqlserver
+      REVIEWLENS_SQLSERVER_PORT: "1433"
+      REVIEWLENS_SQLSERVER_USER: sa
+      REVIEWLENS_SQLSERVER_PASSWORD: ${REVIEWLENS_SQLSERVER_PASSWORD:?Run scripts/setup_azure_local.py first}
+    volumes:
+      - ..:/workspace:ro
+      - ../tmp/azure:/workspace/tmp/azure
+    command: ["python", "scripts/run_azure_local.py"]
+volumes:
+  sqlserver_data:

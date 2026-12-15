@@ -1,0 +1,6 @@
+# Docker only needs these files to build the local Spark runtime image.
+# In particular, do not send private corpus or .env files to the build context.
+**
+!requirements-azure.txt
+!infra/
+!infra/azure-local.Dockerfile

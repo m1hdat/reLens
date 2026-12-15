@@ -9,12 +9,12 @@
     "tests/integration/test_de_orchestration.py": "fa2ca48c9bd21f03f06e4ab7bfe0f41058f0fe9e1856f51f293d9d53bbf3d6c3",
     "tests/integration/test_warehouse_postgres.py": "cc894a094b5a5dfc19ee14981d3dec8724c58dfa36ea09fa0f4d05077d23e874"
   },
-  "duration_seconds": 2.875,
+  "duration_seconds": 2.922,
   "errors": 0,
   "failures": 0,
   "scope": "Real PostgreSQL; disposable database; synthetic source fixtures",
   "skipped": 0,
   "status": "PASSED",
   "tests_run": 18,
-  "verified_at": "2026-12-13T02:10:09.470856+00:00"
+  "verified_at": "2026-12-15T10:09:43.335452+00:00"
 }

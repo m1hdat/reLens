@@ -1,6 +1,18 @@
 # ReviewLens VN — Tiến độ
 
-Cập nhật: 2026-12-13 (Asia/Saigon).
+Cập nhật: 2026-12-15 (Asia/Saigon).
+
+## Azure-oriented extension (2026-12-15)
+
+- Bổ sung PySpark 3.5, Parquet features/targets giữ nguyên split và label/mask; đối chiếu với Python serving contract hiện có.
+- Bổ sung SQL Server riêng qua Docker Compose, schema/constraints, transaction, khóa cùng build, idempotent load và đối soát toàn bộ record/mart.
+- Có synthetic fixture được phép chia sẻ; exporter dùng verifier ingestion hiện có để chuẩn bị corpus local khi cần.
+- Có hai notebook Databricks và ADF ARM template điều phối success dependency, truyền exact output directory và dùng secret scope.
+- Tài liệu/chạy thử: `docs/AZURE.md`. Chưa triển khai ADF/Databricks lên Azure; kiểm tra offline cấu hình không thay thế cloud validation.
+- Đã chạy **67 test Python** (62 cũ + 5 contract/config Azure), **8 test tích hợp PySpark/SQL Server thật** (0 skip) và kiểm tra wiring ADF offline. Có rollback, concurrent same-build writers, SQL/artifact corruption, migration drift, split isolation và Parquet parity/reuse.
+- PySpark 3.5.8 và SQL Server 2022 (16.0.4335.5) đã chạy trên Docker local. Báo cáo được chọn: `reports/azure_local_verification.json`, `reports/azure_corpus_verification.json`; không có review text hoặc credentials.
+- Corpus thật đã đối soát 11.122 review / 36.368 annotation trên nhánh mới; rerun giữ cùng build ID và cả Parquet/SQL đều `REUSED`. Cảnh báo audit nguồn vẫn là `WARN`, không được nâng thành nguồn sạch chỉ vì SQL pass.
+- Không coi 8 test này là Databricks/ADF cloud tests. Workflow Azure-local mới được chuẩn bị; chưa chạy hosted trong lượt này. Các bằng chứng PostgreSQL trước đây giữ phạm vi riêng.
 
 ## Trạng thái hiện tại
 
@@ -86,7 +98,9 @@ Mở http://127.0.0.1:8765. Dashboard kiểm tra dữ liệu lúc khởi động
 
 ## Bước tiếp theo theo hướng DE
 
-Hosted CI đã chạy thành công từ Git checkout trên GitHub, dùng synthetic fixtures và PostgreSQL service, không cần corpus local. Bước DE tiếp theo là một bài kiểm tra backup/restore có thể tái lập: phục hồi vào database riêng rồi đối soát dữ liệu và lineage. Hoàn thành khi có script, tình huống lỗi và báo cáo thực thi. Câu hỏi bảo vệ: “Bạn đã chứng minh có thể phục hồi dữ liệu sau khi mất database như thế nào?”
+Hosted CI PostgreSQL đã chạy thành công từ Git checkout, dùng synthetic fixtures và PostgreSQL service, không cần corpus local. Nhánh Azure hiện được chuẩn bị/kiểm chứng local theo `docs/AZURE.md`; khi có subscription, bước tiếp theo là ARM validation và một ADF → Databricks → SQL run trên synthetic fixture, lưu cloud run IDs và đối soát kết quả. Chưa có bằng chứng cloud execution.
+
+Hạng mục vận hành còn mở: đóng gói backup/restore thành script có thể tái lập, phục hồi vào database riêng rồi đối soát dữ liệu/lineage; cần kèm tình huống lỗi và báo cáo thực thi. Câu hỏi bảo vệ: “Bạn đã chứng minh có thể phục hồi dữ liệu sau khi mất database như thế nào?”
 
 ## Nhánh AI tùy chọn sau này
 

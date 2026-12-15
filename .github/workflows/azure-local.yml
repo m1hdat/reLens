@@ -1,0 +1,44 @@
+name: Azure stack local checks
+on:
+  push:
+    paths: ['azure/**', 'scripts/**', 'tests/**', 'sql/**', 'examples/azure/**', 'infra/**', 'requirements-azure.txt', '.dockerignore', '.github/workflows/azure-local.yml']
+  pull_request:
+    paths: ['azure/**', 'scripts/**', 'tests/**', 'sql/**', 'examples/azure/**', 'infra/**', 'requirements-azure.txt', '.dockerignore', '.github/workflows/azure-local.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  spark-sqlserver:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: python scripts/setup_azure_local.py
+      - run: python scripts/check_azure_assets.py
+      - run: docker compose --env-file .env.azure.local -f infra/compose.azure-local.yaml build runner
+      - run: docker compose --env-file .env.azure.local -f infra/compose.azure-local.yaml up -d --wait sqlserver
+      - run: docker compose --env-file .env.azure.local -f infra/compose.azure-local.yaml run --rm --no-deps runner python scripts/verify_azure_local.py
+      - run: docker compose --env-file .env.azure.local -f infra/compose.azure-local.yaml run --rm --no-deps runner python scripts/run_azure_local.py --report /workspace/tmp/azure/first-run.json
+      - run: docker compose --env-file .env.azure.local -f infra/compose.azure-local.yaml run --rm --no-deps runner python scripts/run_azure_local.py --report /workspace/tmp/azure/second-run.json
+      - name: Assert safe rerun
+        run: |
+          python - <<'PY'
+          import json
+          from pathlib import Path
+          report = json.loads(Path('tmp/azure/second-run.json').read_text())
+          assert report['status'] == 'PASSED'
+          assert report['transform']['action'] == 'REUSED'
+          assert report['sqlserver']['action'] == 'REUSED'
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: azure-local-evidence
+          path: |
+            tmp/azure/verification.json
+            tmp/azure/*-run.json
+      - if: always()
+        run: docker compose --env-file .env.azure.local -f infra/compose.azure-local.yaml down

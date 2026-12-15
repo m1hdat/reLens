@@ -1,0 +1,6 @@
+# Preserve manifest-registered fixture bytes across Windows/Linux checkouts.
+examples/azure/input/* -text
+sql/azure_sqlserver.sql text eol=lf
+scripts/*azure*.py text eol=lf
+scripts/spark_training.py text eol=lf
+scripts/sqlserver_warehouse.py text eol=lf

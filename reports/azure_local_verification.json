@@ -1,0 +1,31 @@
+{
+  "adf_execution": false,
+  "azure_execution": false,
+  "code_sha256": {
+    "scripts/azure_contract.py": "92ca718cf1792f007332ee1c3634214a522b1a6c9f9afafd7b65111f08f37b2a",
+    "scripts/spark_training.py": "81c48176a4c4193f8c958aa726cfa63221f4e37f90a44270c081b9b615dba869",
+    "scripts/sqlserver_warehouse.py": "d1dcb00240e3dfaceff168ca883b6ccb9356f54c7658ff1c615e1a23b30d0160",
+    "sql/azure_sqlserver.sql": "549e9ed076c68a9bf223586abe8e13aecaf92f35385dc8b3db1cd68b119afebc",
+    "tests/azure/test_azure_stack.py": "68b835b93f9698de9157441bc05fca5329d5fd0c2c0a22c198829555dbe3cbdc"
+  },
+  "duration_seconds": 18.736,
+  "errors": 0,
+  "failures": 0,
+  "scope": "Real local PySpark and SQL Server; synthetic fixtures; disposable database",
+  "skipped": 0,
+  "status": "PASSED",
+  "tests_run": 8,
+  "verified_at": "2026-12-15T09:58:49.538428+00:00",
+  "adf_offline_check": {
+    "status": "PASSED",
+    "scope": "Offline JSON/Python structure and parameter wiring only",
+    "arm_deployment_validated": false,
+    "azure_execution": false
+  },
+  "azure_asset_sha256": {
+    "azure/adf/template.json": "c04c03cecbc5c0330463f48c993d77c3f696e4d9b42968128276d7e1f010a316",
+    "azure/adf/parameters.example.json": "dc488d30f8060e891e5c824e7b4d286d7895a0daba7a288ba064dc8304aa0d8d",
+    "azure/databricks/01_training.py": "8693a1a467980943ddef361694c7de03330043e8bc01539fad0896a29bbda122",
+    "azure/databricks/02_sqlserver.py": "390fc746b3726ad0fb45d5bddfbb67630d9b49cb0e9b2c56636060e667ba7c97"
+  }
+}

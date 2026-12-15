@@ -34,3 +34,16 @@ Không ghi: production, real-time stream, millions of records, exactly-once deli
 ## Strongest remaining gap
 
 Đã có hosted CI từ Git checkout với PostgreSQL service và synthetic fixtures. Khoảng trống tiếp theo là kiểm chứng backup/restore vào database riêng, kèm đối soát dữ liệu sau phục hồi. Chỉ ghi khả năng khôi phục sau khi bài kiểm tra đó thực sự chạy thành công.
+
+## Azure-oriented extension
+
+Đã bổ sung nhánh local PySpark/SQL Server và các notebook/template để chuyển sang Azure;
+xem `docs/AZURE.md`. Bằng chứng local và cloud phải được trình bày riêng.
+
+CV wording for the locally verified scope:
+
+- Built PySpark feature/target datasets in Parquet while preserving source splits and annotation masks; verified semantic parity against the existing Python pipeline.
+- Implemented transactional SQL Server loading with same-build writer serialization, full-row reconciliation and rollback/replay checks; verified eight integration tests using real local Spark and SQL Server.
+- Prepared Databricks notebooks and an Azure Data Factory orchestration template; cloud deployment and execution remain unverified.
+
+Không ghi đã vận hành ADF/Databricks production, ingestion nhiều quốc gia hoặc distributed-scale performance từ bằng chứng local này. Phải tự giải thích được join grain, NULL/mask, build identity và transaction boundary trước khi dùng các bullet trên.

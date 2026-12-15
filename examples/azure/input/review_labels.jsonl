@@ -1,0 +1,9 @@
+{"aspect":"BATTERY","label_position":0,"review_id":"rv_c394cb197ea2a2a7e08f0fdea964611e6bf5021bf020a6fa2ca7fe5f288d91ab","sentiment":"Positive"}
+{"aspect":"OTHERS","label_position":1,"review_id":"rv_c394cb197ea2a2a7e08f0fdea964611e6bf5021bf020a6fa2ca7fe5f288d91ab","sentiment":null}
+{"aspect":"CAMERA","label_position":0,"review_id":"rv_dd72f7b67483595e794d7d84c7917bed6800bf39266c3b933b2a3cd21a53dcf3","sentiment":"Neutral"}
+{"aspect":"SCREEN","label_position":1,"review_id":"rv_dd72f7b67483595e794d7d84c7917bed6800bf39266c3b933b2a3cd21a53dcf3","sentiment":"Positive"}
+{"aspect":"PRICE","label_position":0,"review_id":"rv_235cd2fca41b20a276fc4414b8442cbd19b6153f7985062bb279f082ce9b15f8","sentiment":"Negative"}
+{"aspect":"OTHERS","label_position":0,"review_id":"rv_3bc344b4f7e6c8da744241094bbe9cf8a504453be9b6fa0968585d61b16107f1","sentiment":null}
+{"aspect":"PERFORMANCE","label_position":0,"review_id":"rv_880ce95271fcf5ddc416cc22bf70c82f6f13475dde81ac40114fa4d6ad8e9067","sentiment":"Positive"}
+{"aspect":"BATTERY","label_position":0,"review_id":"rv_c6a045c2d9d01997ccf6f9908cfa9160998b47db070c4f38a5de459a3e136f92","sentiment":"Negative"}
+{"aspect":"CAMERA","label_position":1,"review_id":"rv_c6a045c2d9d01997ccf6f9908cfa9160998b47db070c4f38a5de459a3e136f92","sentiment":"Negative"}
