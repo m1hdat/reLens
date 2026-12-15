@@ -10,18 +10,7 @@ Python · SQL · PySpark · PostgreSQL · SQL Server · Parquet · Docker · Git
 
 ## Architecture
 
-```mermaid
-flowchart LR
-    Source["CSV + manifest"] --> Bundle["Validate + version<br/>Reviews / annotations"]
-    Bundle --> PG["PostgreSQL<br/>Snapshot + SQL marts"]
-    Bundle --> Serving["File serving"] --> UI["Annotation dashboard"]
-    Bundle --> Spark["PySpark<br/>Parquet features + targets"]
-    Spark --> MSSQL["SQL Server<br/>Load + reconciliation"]
-    Events["Synthetic batches"] --> State["PostgreSQL<br/>Dedupe + versions<br/>History + quarantine"]
-    classDef default fill:#f5f8ff,stroke:#3661d8,color:#14243e
-    classDef source fill:#ecfdf5,stroke:#168c76,color:#153c33
-    class Source,Events source
-```
+![reLens data architecture: validated bundles, PostgreSQL, PySpark, SQL Server and dashboard](docs/images/architecture.png)
 
 **Cloud handoff:** two Databricks notebooks and an ADF pipeline template share the local Spark/SQL Server modules. ADF runs the SQL step only after transformation succeeds and passes its exact build path. **Cloud execution is not yet verified.**
 
@@ -62,9 +51,9 @@ For PostgreSQL, incremental event examples and the original dashboard, follow th
 | PostgreSQL | 18 | 15 real database tests + 3 orchestration tests |
 | Spark + SQL Server | 8 | Parquet parity, split isolation, rollback, reuse, corruption, constraints, migration drift and concurrent writers |
 
-[PostgreSQL evidence](reports/warehouse_verification.json) · [Spark/SQL Server evidence](reports/azure_local_verification.json) · [CI runs](https://github.com/m1hdat/reLens/actions)
+[Verification and reproduction](docs/VERIFICATION.md) | [CI runs](https://github.com/m1hdat/reLens/actions)
 
-The [registered-corpus run and rerun](reports/azure_corpus_verification.json) reconcile **11,122 reviews / 36,368 annotations** on local Spark and SQL Server; both stages reuse the same build on rerun. [PostgreSQL corpus reconciliation](reports/warehouse_quality_latest.json) also passes.
+Local corpus checks reconcile **11,122 reviews / 36,368 annotations**; the Spark/SQL Server rerun reuses the same build. Machine-readable reports are generated locally and uploaded by CI rather than committed.
 
 Reproduction commands: [core tests](docs/WAREHOUSE.md#verification-and-ci) · [Spark/SQL Server tests](docs/AZURE.md#run-locally-from-powershell).
 
@@ -76,4 +65,4 @@ The source audit remains **WARN**, including provenance gaps and cross-split dup
 
 ## Documentation
 
-[Azure extension](docs/AZURE.md) · [Warehouse and recovery](docs/WAREHOUSE.md) · [Data contract](docs/DATA_CONTRACT.md) · [Dataset audit](docs/DATASET.md) · [Progress](PROGRESS.md) · [Portfolio evidence](docs/PORTFOLIO.md)
+[Azure extension](docs/AZURE.md) | [Warehouse and recovery](docs/WAREHOUSE.md) | [Data contract](docs/DATA_CONTRACT.md) | [Verification](docs/VERIFICATION.md)

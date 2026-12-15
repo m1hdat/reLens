@@ -1,0 +1,10 @@
+flowchart LR
+    Source["CSV + manifest"] --> Bundle["Validate + version<br/>Reviews / annotations"]
+    Bundle --> PG["PostgreSQL<br/>Snapshot + SQL marts"]
+    Bundle --> Serving["File serving"] --> UI["Annotation dashboard"]
+    Bundle --> Spark["PySpark<br/>Parquet features + targets"]
+    Spark --> MSSQL["SQL Server<br/>Load + reconciliation"]
+    Events["Synthetic batches"] --> State["PostgreSQL<br/>Dedupe + versions<br/>History + quarantine"]
+    classDef default fill:#f5f8ff,stroke:#3661d8,color:#14243e
+    classDef source fill:#ecfdf5,stroke:#168c76,color:#153c33
+    class Source,Events source

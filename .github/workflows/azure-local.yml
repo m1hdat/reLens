@@ -1,9 +1,9 @@
 name: Azure stack local checks
 on:
   push:
-    paths: ['azure/**', 'scripts/**', 'tests/**', 'sql/**', 'examples/azure/**', 'infra/**', 'requirements-azure.txt', '.dockerignore', '.github/workflows/azure-local.yml']
+    paths: ['scripts/**', 'tests/**', 'sql/**', 'examples/azure/**', 'infra/**', 'requirements-azure.txt', '.dockerignore', '.github/workflows/azure-local.yml']
   pull_request:
-    paths: ['azure/**', 'scripts/**', 'tests/**', 'sql/**', 'examples/azure/**', 'infra/**', 'requirements-azure.txt', '.dockerignore', '.github/workflows/azure-local.yml']
+    paths: ['scripts/**', 'tests/**', 'sql/**', 'examples/azure/**', 'infra/**', 'requirements-azure.txt', '.dockerignore', '.github/workflows/azure-local.yml']
   workflow_dispatch:
 permissions:
   contents: read

@@ -1,27 +1,26 @@
+# Python and local environments
 __pycache__/
 *.py[cod]
 .venv/
 .env
 .env.*
 !.env.example
-tmp/
-data/warehouse/
-data/ingested/
-data/serving/
-reports/pipeline.lock
-reports/pipeline_runs/
-reports/de_runs/
-# Other reports may contain review excerpts; publish selected evidence only.
-reports/*
-!reports/warehouse_verification.json
-!reports/warehouse_quality_latest.json
-!reports/de_latest.json
-!reports/portable_verification.json
-!reports/azure_local_verification.json
-!reports/azure_corpus_verification.json
-# Local corpus distribution rights have not been confirmed.
-data/*.csv
-data/*.pdf
-output/
+
+# Private source data and generated artifacts
+/data/*
+!/data/source_manifest.json
+/reports/
+/tmp/
+/output/
+/docs/DATASET.md
 *.log
-azure/adf/parameters.local.json
+
+# Internal planning, design notes and exploratory work
+/PROGRESS.md
+/design-system/
+/docs/history/
+/docs/PORTFOLIO.md
+/scripts/inspect_train.py
+
+# Developer-specific deployment configuration
+/infra/azure/adf/parameters.local.json

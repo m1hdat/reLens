@@ -65,9 +65,8 @@ constraints, migration checksum drift, concurrent same-build writers and artifac
 to `tmp/azure/verification.json`. The separate GitHub Actions workflow prepares these
 checks; hosted execution must be checked separately after publication.
 
-Selected safe evidence is also published in `reports/azure_local_verification.json`
-(integration checks) and `reports/azure_corpus_verification.json` (registered-corpus run).
-These reports contain counts, versions, fingerprints and lineage rather than review text.
+JSON verification reports are generated locally and uploaded as CI artifacts.
+See [verification and reproduction](VERIFICATION.md) for the public evidence summary.
 
 Stop this stack when finished (data remains in its named volume):
 
@@ -119,7 +118,7 @@ Use the synthetic fixture for the future cloud demonstration.
 
 ## Databricks notebooks
 
-The source notebooks are `azure/databricks/01_training.py` and `02_sqlserver.py`.
+The source notebooks are `infra/azure/databricks/01_training.py` and `02_sqlserver.py`.
 Use a runtime with compatible Spark 3.5/Python support and Unity Catalog Volumes.
 Do **not** install the local `pyspark` package into Databricks; its runtime supplies Spark.
 Install `pymssql==2.4.8` for the SQL task (also declared in the ADF activity).
@@ -143,7 +142,7 @@ Before a cloud run:
 
 ## Azure Data Factory template
 
-`azure/adf/template.json` defines a factory, a managed-identity Databricks linked service,
+`infra/azure/adf/template.json` defines a factory, a managed-identity Databricks linked service,
 and a pipeline with two notebook activities:
 
 `TransformTraining -> (Succeeded) -> LoadSqlServer`.
@@ -157,7 +156,7 @@ implemented or claimed.
 Required template parameters cover the factory/workspace/cluster IDs, notebook and repo
 paths, shared Volume directories, SQL hostname/database, and secret scope/key names.
 No access token or SQL password belongs in the template or parameter files.
-Copy `azure/adf/parameters.example.json` to the ignored `parameters.local.json` and
+Copy `infra/azure/adf/parameters.example.json` to the ignored `parameters.local.json` and
 replace all example values with the target test environment. Notebook paths are workspace
 paths; use the path reported by that workspace rather than assuming a filesystem path.
 

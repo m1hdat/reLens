@@ -43,7 +43,7 @@ Nhãn là **dataset_annotation**, chưa có model_prediction. Các số liệu m
 
 ## Thiết kế và khả năng tiếp cận
 
-Áp dụng skill ui-ux-pro-max; design system ở `design-system/reviewlens-vn/MASTER.md`, override riêng ở `pages/dashboard.md`. Nền sáng, xanh lam chủ đạo, màu sentiment có text/giá trị kèm theo; có dark mode lưu local preference.
+Nền sáng, xanh lam chủ đạo, màu sentiment có text/giá trị kèm theo; có dark mode lưu local preference.
 
 Không dùng emoji làm icon, thư viện chart hoặc font remote. SVG có nhãn/giải thích và bảng thay thế. Control có label/focus; dialog native giữ focus, Escape đóng, trả focus về nút mở. Mobile nav dùng inert và focus containment; skip link không làm đổi route. Có loading, lỗi có thể retry, empty state, phân trang, URL chứa bộ lọc, toast khi xuất/sao chép và reduced-motion.
 
@@ -62,10 +62,8 @@ Browser check tùy chọn dùng Chrome/Edge đã cài và package Python `websoc
 python -X utf8 scripts/check_dashboard_ui.py
 ```
 
-Công cụ native browser/Windows của phiên này không kết nối được, nên kiểm chứng bằng **Chrome headless với profile tạm riêng**, không dùng lịch sử/cookie/profile cá nhân. Bộ chờ xác nhận đúng route và dữ liệu đã tải, tránh chụp skeleton thành bằng chứng mobile.
-
 Ảnh ở `output/dashboard/`; báo cáo `reports/dashboard_browser_validation.json`. Đã kiểm tra viewport desktop 1440px, mobile 375px và tablet 768px, reduced motion, light/dark, không tràn ngang, filter/chart drill-down, phân trang, dialog/keyboard, empty/reset, JSON download đúng 627 review CAMERA/Negative Train và lịch sử pipeline thật. Đo các cặp màu semantic text >=4,5:1 và chart fill >=3:1 trong cả hai theme; không tuyên bố audit WCAG toàn diện hoặc kiểm chứng thiết bị vật lý/screen reader.
 
 ## Giới hạn hiện tại
 
-Server là HTTP local cho demo/development, chưa harden để mở ra Internet. Không thêm public host binding hay publish corpus khi chưa xác minh quyền phân phối. Dữ liệu UI giữ cố định theo snapshot khởi động; chưa hot reload. Chưa có dự đoán model, suy luận review mới, tóm tắt LLM hoặc truy vấn semantic. Những vấn đề nguồn/leakage/paper vẫn còn mở trong PROGRESS.md.
+Server là HTTP local cho demo/development, chưa harden để mở ra Internet. Không thêm public host binding hay publish corpus khi chưa xác minh quyền phân phối. Dữ liệu UI giữ cố định theo snapshot khởi động; chưa hot reload. Chưa có dự đoán model, suy luận review mới, tóm tắt LLM hoặc truy vấn semantic. Các giới hạn nguồn và leakage được mô tả trong `docs/DATA_CONTRACT.md`.
