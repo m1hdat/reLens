@@ -1,6 +1,7 @@
 # Python and local environments
 __pycache__/
 *.py[cod]
+.ruff_cache/
 .venv/
 .env
 .env.*
@@ -10,6 +11,8 @@ __pycache__/
 /data/*
 !/data/source_manifest.json
 /reports/
+# Model vocabulary comes from the private corpus.
+/models/
 /tmp/
 /output/
 /docs/DATASET.md
@@ -20,6 +23,7 @@ __pycache__/
 /design-system/
 /docs/history/
 /docs/PORTFOLIO.md
+/docs/INTERVIEW.md
 /scripts/inspect_train.py
 
 # Developer-specific deployment configuration
