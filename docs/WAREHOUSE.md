@@ -31,7 +31,7 @@ docker compose --env-file .env.local -f infra/compose.yaml up -d --wait
 python -X utf8 scripts/run_de_pipeline.py
 ```
 
-`setup_warehouse.py` generates local credentials only when `.env.local` does not exist. The database binds to localhost port 15432. The Compose volume persists data. The DSN may instead be provided through `REVIEWLENS_DSN`; never put a real DSN in a report or commit. Existing migration 001 is checksum protected; future schema changes require a new migration and corresponding migration-runner support.
+`setup_warehouse.py` generates local credentials only when `.env.local` does not exist. The database binds to localhost port 15432. The Compose volume persists data. The DSN may instead be provided through `REVIEWLENS_DSN`; never put a real DSN in a report or commit. Schema changes are numbered files in `sql/`. The runner applies missing versions in order, one transaction each, and stops if an applied file was edited, a version is missing, or the database is newer than the code. Checksums ignore line endings, so Windows and Linux clones agree.
 
 The benchmark commands require the locally supplied `Train.csv`, `Dev.csv`, `Test.csv`, `data-paper.pdf` and registered manifest under `data/`. Their redistribution rights remain unverified. Tests construct synthetic corpus fixtures and do not require these private files.
 
@@ -49,6 +49,9 @@ The benchmark commands require the locally supplied `Train.csv`, `Dev.csv`, `Tes
 | `sim.review_history` | One source version of one review | source + review + version; detects version conflicts |
 | `sim.quarantine` | One invalid record in a committed batch | source + batch + record number |
 | `sim.watermark` | Highest accepted committed sequence observed | One per source; diagnostic high-water mark, not a contiguous checkpoint |
+| `ml.model_version` | One registered model | `model_id`; linked to the snapshot it was trained on |
+| `ml.prediction_run` | One scored split of one model | `(model_id, split)`; a payload hash separates a rerun from a conflict |
+| `ml.prediction` | One aspect decision for one review | `(model_id, review_id, aspect)`; same sentiment rule as annotations |
 
 `OTHERS` requires NULL sentiment; other aspects require Positive/Neutral/Negative. SQL enforces these constraints. Annotation counts have review-aspect grain; support percentages divide by reviews in the same snapshot and split. A review can have several aspects, so percentages do not need to sum to 100%.
 
@@ -93,6 +96,25 @@ SELECT reason, COUNT(*) FROM sim.quarantine
 WHERE source_id='synthetic_portfolio' GROUP BY reason;
 ```
 
+## Model predictions
+
+```powershell
+python -m pip install -r requirements-ml.txt
+python -X utf8 -m relens.ml.batch --split Test
+```
+
+This scores a split with the current champion and stores 11 rows per review in one transaction. A rerun returns `REUSED`; different predictions under the same model ID fail. The command then compares true positives, false positives and false negatives in `mart.model_aspect_quality` with the Python evaluator and fails on any difference. Predictions never touch `core.benchmark_label`. See [ML.md](ML.md).
+
+## Backup and restore drill
+
+```powershell
+python -X utf8 scripts/backup_restore.py
+```
+
+The drill dumps the database, restores the dump into a new `reviewlens_restore_<uuid>` database, compares row counts and content hashes of every table in `core`, `ops`, `sim` and `ml`, then drops that database. The dump and the source hashes read the same exported snapshot, so writers may continue meanwhile. It needs `CREATEDB` and `pg_dump`/`pg_restore` at least as new as the server; set `REVIEWLENS_PG_BIN` if they are not on `PATH`. The dump stays in `tmp/backups` and contains review text. The result is `reports/backup_restore_latest.json`.
+
+This proves that a dump can be restored. It is not a backup schedule, off-site storage or point-in-time recovery.
+
 ## Operations and recovery
 
 `run_de_pipeline.py` runs the existing file pipeline, loads the exact ingestion build ID it produced, then reconciles SQL. It stops after an upstream failure and records statuses, duration and lineage under `reports/de_runs/<run_id>/run.json`; `reports/de_latest.json` is the latest attempt. The original file-pipeline history remains separate. A quality failure can occur after a load has committed; consumers should require a successful quality stage before treating the run as validated.
@@ -111,10 +133,10 @@ Quality checks compare every review/label field to the verified ingestion bundle
 | Failure during incremental batch | No partial batch or watermark is committed; replay the exact batch |
 | Stale file-pipeline lock after process exit | Use `--recover-stale`; existing process-identity checks must allow recovery |
 | Snapshot/manifest checksum mismatch | Stop and investigate source changes; do not rewrite the registered manifest |
-| SQL contents corrupted | Quality and rerun fail; inspect corruption and restore the database from a trusted source before retrying |
+| SQL contents corrupted | Quality and rerun fail; inspect corruption and restore a dump that passed the drill before retrying |
 | Quarantine grows | Inspect reasons and source contract; correct the source and deliver new identities |
 
-The entrypoint can be invoked by an external scheduler; no recurring task is installed. There is no external alert delivery, retention policy, HA, backup/restore drill or production SLO yet. Recorded durations are individual local runs, not throughput benchmarks.
+The entrypoint can be invoked by an external scheduler; no recurring task is installed. There is no external alert delivery, retention policy, HA, scheduled backup or production SLO yet. Recorded durations are individual local runs, not throughput benchmarks.
 
 ## Verification and CI
 
@@ -123,9 +145,9 @@ python -X utf8 -m unittest discover -s tests -q
 python -X utf8 scripts/verify_warehouse.py
 ```
 
-The first command runs 67 standard-library tests: the original 62 checks plus 5 Azure contract/config checks. The second requires psycopg and a PostgreSQL role with `CREATEDB`; it creates a random `reviewlens_test_<uuid>` database, runs 15 real PostgreSQL tests plus 3 orchestration tests, closes connections and drops only that generated database. It never truncates the configured application database. If the process is forcibly killed, a disposable test database may remain; remove only the specific test database after checking its name and active sessions.
+The first command runs 69 tests without third-party packages. The second requires `requirements-warehouse.txt`, `requirements-ml.txt`, PostgreSQL client tools and a role with `CREATEDB`; it creates random `reviewlens_test_<uuid>` databases, runs 31 tests (15 warehouse, 3 orchestration, 8 migration and backup, 5 prediction), closes connections and drops only those databases. It never truncates the configured application database. If the process is forcibly killed, a disposable test database may remain; remove only the specific test database after checking its name and active sessions.
 
-Coverage includes snapshot rollback/recovery, full-row reconciliation and corruption detection, replay, batch/event collisions, late/out-of-order arrivals, tombstones, quarantine, transactional watermark, two concurrent same-batch writers, migration drift, SQL constraints, CLI exit codes and fail-fast orchestration. The original scope is 80 core tests, including 15 PostgreSQL integration tests. The Azure extension adds 5 contract/config checks to the first command and a separate 8-test Spark/SQL Server suite; see `docs/AZURE.md`.
+Coverage includes snapshot rollback/recovery, full-row reconciliation and corruption detection, replay, batch/event collisions, late/out-of-order arrivals, tombstones, quarantine, transactional watermark, two concurrent same-batch writers, migration order and drift, backup comparison, prediction reconciliation, SQL constraints, CLI exit codes and fail-fast orchestration. The Spark/SQL Server branch has a separate 8-test suite; see `docs/AZURE.md`.
 
 `reports/warehouse_verification.json` records counts, timestamp, duration and code hashes; connection errors are redacted to error type/SQLSTATE. `.github/workflows/ci.yml` runs synthetic-fixture checks against PostgreSQL 17 and uploads this report. The [first hosted CI run](https://github.com/m1hdat/reLens/actions/runs/49055072904) passed on commit `f72ce192475d6052ddc34c371a889cc9d3d951c6`. See [Actions](https://github.com/m1hdat/reLens/actions/workflows/ci.yml) for later runs.
 

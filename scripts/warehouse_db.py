@@ -6,7 +6,6 @@ import argparse
 import json
 import os
 import re
-from collections import Counter
 from pathlib import Path
 
 import psycopg
@@ -39,21 +38,41 @@ def connect(dsn=None, root=ROOT):
     return psycopg.connect(value, autocommit=True, connect_timeout=8)
 
 
-def migrate(conn):
-    raw = (ROOT / 'sql/001_warehouse.sql').read_bytes()
-    checksum = sha256(raw)
+def migration_checksum(raw):
+    """Hash the SQL text, not the checkout: Git may give the same file CRLF on Windows."""
+    return sha256(raw.replace(b'\r\n', b'\n'))
+
+
+def discover_migrations(folder=ROOT / 'sql'):
+    """Numbered files in order; the sequence must start at 1 and have no gap or duplicate."""
+    found = sorted((int(p.name[:3]), p) for p in Path(folder).glob('[0-9][0-9][0-9]_*.sql'))
+    if not found or [version for version, _ in found] != list(range(1, len(found) + 1)):
+        raise WarehouseError('Migration phải đánh số liên tục từ 001, không trùng.')
+    return found
+
+
+def migrate(conn, folder=ROOT / 'sql'):
+    """Apply pending migrations in one transaction; refuse edited or unknown history."""
+    migrations = discover_migrations(folder)
     with conn.transaction():
         conn.execute('SELECT pg_advisory_xact_lock(71017001)')
         conn.execute('CREATE SCHEMA IF NOT EXISTS ops')
         conn.execute('CREATE TABLE IF NOT EXISTS ops.schema_migrations (version INTEGER PRIMARY KEY, checksum TEXT NOT NULL, applied_at TIMESTAMPTZ NOT NULL DEFAULT CURRENT_TIMESTAMP)')
-        row = conn.execute('SELECT checksum FROM ops.schema_migrations WHERE version=1').fetchone()
-        if row:
-            if row[0] != checksum:
-                raise WarehouseError('Migration 001 đã đổi checksum; phải tạo migration mới, không ghi đè lịch sử.')
-            return 'REUSED'
-        conn.execute(raw.decode('utf-8'), prepare=False)
-        conn.execute('INSERT INTO ops.schema_migrations(version,checksum) VALUES(1,%s)', (checksum,))
-    return 'APPLIED'
+        applied = dict(conn.execute('SELECT version,checksum FROM ops.schema_migrations').fetchall())
+        if set(applied) - {version for version, _ in migrations}:
+            raise WarehouseError('Database có migration mới hơn code này; hãy cập nhật code.')
+        pending = 0
+        for version, path in migrations:
+            raw = path.read_bytes()
+            checksum = migration_checksum(raw)
+            if version in applied:
+                if applied[version] != checksum:
+                    raise WarehouseError(f'Migration {version:03d} đã đổi checksum; phải tạo migration mới, không ghi đè lịch sử.')
+                continue
+            conn.execute(raw.decode('utf-8'), prepare=False)
+            conn.execute('INSERT INTO ops.schema_migrations(version,checksum) VALUES(%s,%s)', (version, checksum))
+            pending += 1
+    return 'APPLIED' if pending else 'REUSED'
 
 
 def verify_snapshot(conn, snapshot_id, reviews, labels):

@@ -21,8 +21,9 @@ def main():
     result = unittest.TextTestRunner(verbosity=2, resultclass=SafeResult).run(suite)
     passed = result.wasSuccessful() and result.testsRun > 0 and not result.skipped
     paths = ['scripts/warehouse_db.py', 'scripts/warehouse_quality.py', 'scripts/ingest_incremental.py',
-             'scripts/run_de_pipeline.py', 'scripts/verify_warehouse.py', 'sql/001_warehouse.sql',
-             'tests/integration/test_warehouse_postgres.py', 'tests/integration/test_de_orchestration.py']
+             'scripts/run_de_pipeline.py', 'scripts/backup_restore.py', 'scripts/verify_warehouse.py', 'relens/ml/batch.py',
+             *(p.relative_to(ROOT).as_posix() for folder in ['sql', 'tests/integration']
+               for p in sorted((ROOT / folder).glob('*.*')) if p.suffix in {'.sql', '.py'})]
     report = {'status': 'PASSED' if passed else 'FAILED',
               'verified_at': datetime.now(timezone.utc).isoformat(),
               'duration_seconds': round(time.monotonic() - started, 3),
