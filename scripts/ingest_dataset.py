@@ -7,9 +7,11 @@ import argparse
 import csv
 import io
 import json
+import shutil
 import sys
-import tempfile
+import uuid
 from collections import Counter
+from contextlib import contextmanager
 from pathlib import Path
 
 from audit_dataset import ROOT, SPLITS, parse_labels, run_audit, sha256, write_json
@@ -136,6 +138,22 @@ def validate_tables(reviews, labels, audit):
             "orphan_labels": 0, "label_roundtrip_matches": len(reviews)}
 
 
+@contextmanager
+def staging_directory(base, prefix=".staging-"):
+    """Thư mục tạm có cùng quyền truy cập như ``base``, luôn được dọn khi thoát.
+
+    Không dùng tempfile.TemporaryDirectory: từ Python 3.12.4 trên Windows, mode 0o700
+    thành ACL chỉ owner đọc được; rename giữ nguyên ACL nên build công bố bị khóa với
+    tài khoản khác.
+    """
+    path = base / (prefix + uuid.uuid4().hex)
+    path.mkdir()
+    try:
+        yield path
+    finally:
+        shutil.rmtree(path, ignore_errors=True)
+
+
 def publish_bundle(root, build_id, files):
     """Chỉ công bố thư mục đầy đủ; không append hay ghi đè bản đã tồn tại."""
     base = root / "data" / "ingested" / f"v{SCHEMA_VERSION}"
@@ -157,10 +175,9 @@ def publish_bundle(root, build_id, files):
     if destination.exists() or destination.is_symlink():
         verify_existing()
         return destination, "REUSED"
-    # TemporaryDirectory chỉ quản lý thư mục tạm nó tạo dưới base đã kiểm tra.
     # Ghi xong cả bundle rồi rename thư mục, không công bố từng bảng lẻ.
-    with tempfile.TemporaryDirectory(prefix=".staging-", dir=base) as temporary:
-        stage = Path(temporary) / "bundle"
+    with staging_directory(base) as temporary:
+        stage = temporary / "bundle"
         stage.mkdir()
         for name, data in files.items():
             (stage / name).write_bytes(data)

@@ -10,7 +10,7 @@ from pathlib import Path
 from unittest.mock import patch
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "scripts"))
-from build_serving import label_schema, make_views, read_jsonl, run_serving
+from build_serving import make_views, read_jsonl, run_serving
 from ingest_dataset import build_tables, json_bytes, run_ingestion
 from test_audit_dataset import PROJECT, fixture_project
 from test_ingest_dataset import captured_fixture

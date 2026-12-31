@@ -1,6 +1,6 @@
+# Code and SQL are hashed into build IDs and migration checksums, so every checkout
+# must have the same bytes.
+*.py text eol=lf
+*.sql text eol=lf
 # Preserve manifest-registered fixture bytes across Windows/Linux checkouts.
 examples/azure/input/* -text
-sql/azure_sqlserver.sql text eol=lf
-scripts/*azure*.py text eol=lf
-scripts/spark_training.py text eol=lf
-scripts/sqlserver_warehouse.py text eol=lf

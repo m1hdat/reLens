@@ -114,7 +114,7 @@ def pipeline_lock(root, run_id, recover_stale=False):
             break
         except FileExistsError:
             if not recover_stale:
-                raise PipelineBlocked('Pipeline đang có lock. Dùng --recover-stale chỉ khi process cũ đã dừng.')
+                raise PipelineBlocked('Pipeline đang có lock. Dùng --recover-stale chỉ khi process cũ đã dừng.') from None
             try:
                 original = path.read_bytes()
                 owner = json.loads(original)

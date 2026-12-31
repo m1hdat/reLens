@@ -86,7 +86,7 @@ class ValidationTests(unittest.TestCase):
             self.assertEqual(len(reviews), 4)
             self.assertEqual(len(labels), 7)
             self.assertEqual(len(rejected), 6)
-            for split, counts in validation["source_accounting"].items():
+            for counts in validation["source_accounting"].values():
                 self.assertEqual(counts["source_records"], counts["accepted_records"] + counts["quarantined_records"])
             train = [r for r in reviews if r["split"] == "Train"]
             self.assertEqual([r["source_index"] for r in train], ["0", "7"])

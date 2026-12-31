@@ -1,5 +1,4 @@
 """Portable contract failure cases; no Spark, SQL Server, private corpus or cloud needed."""
-import json
 import shutil
 import sys
 import tempfile

@@ -1,5 +1,4 @@
 """Real Spark and SQL Server checks against a disposable, randomly named database."""
-import json
 import os
 import shutil
 import sys

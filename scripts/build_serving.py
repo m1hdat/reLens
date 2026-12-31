@@ -7,12 +7,11 @@ import argparse
 import json
 import re
 import sys
-import tempfile
 from collections import Counter, defaultdict
 from pathlib import Path
 
 from audit_dataset import ASPECTS, ROOT, SENTIMENTS, SPLITS, parse_labels, sha256, write_json
-from ingest_dataset import json_bytes, jsonl_bytes, make_review_id, validate_tables
+from ingest_dataset import json_bytes, jsonl_bytes, make_review_id, staging_directory, validate_tables
 
 SERVING_VERSION = 1
 DETECTION_ASPECTS = ASPECTS + ["OTHERS"]
@@ -224,8 +223,8 @@ def publish(root, serving_id, files):
     if destination.exists() or destination.is_symlink():
         verify_existing()
         return destination, "REUSED"
-    with tempfile.TemporaryDirectory(prefix=".staging-", dir=base) as temporary:
-        stage = Path(temporary) / "bundle"
+    with staging_directory(base) as temporary:
+        stage = temporary / "bundle"
         for name, raw in files.items():
             path = stage / name
             path.parent.mkdir(parents=True, exist_ok=True)
