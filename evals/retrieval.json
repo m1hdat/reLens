@@ -1,0 +1,326 @@
+[
+ {
+  "set": "dev",
+  "aspect": "BATTERY",
+  "sentiment": "Negative",
+  "query": "pin tụt nhanh, phải sạc nhiều lần"
+ },
+ {
+  "set": "dev",
+  "aspect": "BATTERY",
+  "sentiment": "Positive",
+  "query": "pin trâu dùng cả ngày"
+ },
+ {
+  "set": "dev",
+  "aspect": "CAMERA",
+  "sentiment": "Negative",
+  "query": "chụp ảnh thiếu sáng bị nhiễu"
+ },
+ {
+  "set": "dev",
+  "aspect": "CAMERA",
+  "sentiment": "Positive",
+  "query": "camera chụp rõ nét"
+ },
+ {
+  "set": "dev",
+  "aspect": "DESIGN",
+  "sentiment": "Negative",
+  "query": "máy dày và nặng"
+ },
+ {
+  "set": "dev",
+  "aspect": "DESIGN",
+  "sentiment": "Positive",
+  "query": "kiểu dáng sang trọng"
+ },
+ {
+  "set": "dev",
+  "aspect": "FEATURES",
+  "sentiment": "Negative",
+  "query": "nhận diện khuôn mặt lúc được lúc không"
+ },
+ {
+  "set": "dev",
+  "aspect": "FEATURES",
+  "sentiment": "Positive",
+  "query": "loa nghe to và hay"
+ },
+ {
+  "set": "dev",
+  "aspect": "GENERAL",
+  "sentiment": "Negative",
+  "query": "quá thất vọng, không nên mua"
+ },
+ {
+  "set": "dev",
+  "aspect": "GENERAL",
+  "sentiment": "Positive",
+  "query": "rất hài lòng với sản phẩm"
+ },
+ {
+  "set": "dev",
+  "aspect": "PERFORMANCE",
+  "sentiment": "Negative",
+  "query": "máy bị lag và nóng"
+ },
+ {
+  "set": "dev",
+  "aspect": "PERFORMANCE",
+  "sentiment": "Positive",
+  "query": "chơi game mượt không giật"
+ },
+ {
+  "set": "dev",
+  "aspect": "PRICE",
+  "sentiment": "Negative",
+  "query": "giá quá cao so với cấu hình"
+ },
+ {
+  "set": "dev",
+  "aspect": "PRICE",
+  "sentiment": "Positive",
+  "query": "giá hợp lý, đáng tiền"
+ },
+ {
+  "set": "dev",
+  "aspect": "SCREEN",
+  "sentiment": "Negative",
+  "query": "màn hình bị loạn cảm ứng"
+ },
+ {
+  "set": "dev",
+  "aspect": "SCREEN",
+  "sentiment": "Positive",
+  "query": "màn hình sáng và sắc nét"
+ },
+ {
+  "set": "dev",
+  "aspect": "SER&ACC",
+  "sentiment": "Negative",
+  "query": "nhân viên phục vụ thiếu nhiệt tình"
+ },
+ {
+  "set": "dev",
+  "aspect": "SER&ACC",
+  "sentiment": "Positive",
+  "query": "nhân viên tư vấn nhiệt tình"
+ },
+ {
+  "set": "test",
+  "aspect": "BATTERY",
+  "sentiment": "Negative",
+  "query": "mới dùng một lúc đã hết pin"
+ },
+ {
+  "set": "test",
+  "aspect": "BATTERY",
+  "sentiment": "Negative",
+  "query": "sạc rất lâu mới đầy"
+ },
+ {
+  "set": "test",
+  "aspect": "BATTERY",
+  "sentiment": "Positive",
+  "query": "thời lượng pin rất tốt"
+ },
+ {
+  "set": "test",
+  "aspect": "BATTERY",
+  "sentiment": "Positive",
+  "query": "sạc nhanh, pin xài lâu"
+ },
+ {
+  "set": "test",
+  "aspect": "CAMERA",
+  "sentiment": "Negative",
+  "query": "camera trước mờ quá"
+ },
+ {
+  "set": "test",
+  "aspect": "CAMERA",
+  "sentiment": "Negative",
+  "query": "chụp hình xấu, không nét"
+ },
+ {
+  "set": "test",
+  "aspect": "CAMERA",
+  "sentiment": "Positive",
+  "query": "chụp hình đẹp lung linh"
+ },
+ {
+  "set": "test",
+  "aspect": "CAMERA",
+  "sentiment": "Positive",
+  "query": "selfie rất đẹp"
+ },
+ {
+  "set": "test",
+  "aspect": "DESIGN",
+  "sentiment": "Negative",
+  "query": "thiết kế xấu, cầm không thích tay"
+ },
+ {
+  "set": "test",
+  "aspect": "DESIGN",
+  "sentiment": "Negative",
+  "query": "mặt lưng dễ bám vân tay và trầy xước"
+ },
+ {
+  "set": "test",
+  "aspect": "DESIGN",
+  "sentiment": "Positive",
+  "query": "máy mỏng nhẹ, cầm vừa tay"
+ },
+ {
+  "set": "test",
+  "aspect": "DESIGN",
+  "sentiment": "Positive",
+  "query": "màu sắc và thiết kế rất đẹp"
+ },
+ {
+  "set": "test",
+  "aspect": "FEATURES",
+  "sentiment": "Negative",
+  "query": "wifi yếu hay bị rớt mạng"
+ },
+ {
+  "set": "test",
+  "aspect": "FEATURES",
+  "sentiment": "Negative",
+  "query": "cảm biến vân tay không nhạy"
+ },
+ {
+  "set": "test",
+  "aspect": "FEATURES",
+  "sentiment": "Positive",
+  "query": "mở khóa vân tay rất nhạy"
+ },
+ {
+  "set": "test",
+  "aspect": "FEATURES",
+  "sentiment": "Positive",
+  "query": "bắt sóng wifi khỏe"
+ },
+ {
+  "set": "test",
+  "aspect": "GENERAL",
+  "sentiment": "Negative",
+  "query": "máy quá tệ, phí tiền"
+ },
+ {
+  "set": "test",
+  "aspect": "GENERAL",
+  "sentiment": "Negative",
+  "query": "hối hận vì đã mua điện thoại này"
+ },
+ {
+  "set": "test",
+  "aspect": "GENERAL",
+  "sentiment": "Positive",
+  "query": "máy dùng rất ổn, nên mua"
+ },
+ {
+  "set": "test",
+  "aspect": "GENERAL",
+  "sentiment": "Positive",
+  "query": "sản phẩm tuyệt vời"
+ },
+ {
+  "set": "test",
+  "aspect": "PERFORMANCE",
+  "sentiment": "Negative",
+  "query": "chơi game hay bị giật"
+ },
+ {
+  "set": "test",
+  "aspect": "PERFORMANCE",
+  "sentiment": "Negative",
+  "query": "máy chậm, hay đơ và tự khởi động lại"
+ },
+ {
+  "set": "test",
+  "aspect": "PERFORMANCE",
+  "sentiment": "Positive",
+  "query": "máy chạy nhanh, cấu hình mạnh"
+ },
+ {
+  "set": "test",
+  "aspect": "PERFORMANCE",
+  "sentiment": "Positive",
+  "query": "lướt mượt mà, xử lý tốt"
+ },
+ {
+  "set": "test",
+  "aspect": "PRICE",
+  "sentiment": "Negative",
+  "query": "giá đắt không xứng đáng"
+ },
+ {
+  "set": "test",
+  "aspect": "PRICE",
+  "sentiment": "Negative",
+  "query": "vừa mua xong đã giảm giá, tiếc tiền"
+ },
+ {
+  "set": "test",
+  "aspect": "PRICE",
+  "sentiment": "Positive",
+  "query": "giá rẻ mà chất lượng"
+ },
+ {
+  "set": "test",
+  "aspect": "PRICE",
+  "sentiment": "Positive",
+  "query": "tầm giá này là quá tốt"
+ },
+ {
+  "set": "test",
+  "aspect": "SCREEN",
+  "sentiment": "Negative",
+  "query": "màn hình bị ám vàng"
+ },
+ {
+  "set": "test",
+  "aspect": "SCREEN",
+  "sentiment": "Negative",
+  "query": "màn hình hở sáng, có sọc"
+ },
+ {
+  "set": "test",
+  "aspect": "SCREEN",
+  "sentiment": "Positive",
+  "query": "màn hình to xem phim đã"
+ },
+ {
+  "set": "test",
+  "aspect": "SCREEN",
+  "sentiment": "Positive",
+  "query": "màn hình hiển thị đẹp"
+ },
+ {
+  "set": "test",
+  "aspect": "SER&ACC",
+  "sentiment": "Negative",
+  "query": "bảo hành lâu và thái độ kém"
+ },
+ {
+  "set": "test",
+  "aspect": "SER&ACC",
+  "sentiment": "Negative",
+  "query": "tai nghe tặng kèm bị hỏng"
+ },
+ {
+  "set": "test",
+  "aspect": "SER&ACC",
+  "sentiment": "Positive",
+  "query": "giao hàng nhanh, đóng gói cẩn thận"
+ },
+ {
+  "set": "test",
+  "aspect": "SER&ACC",
+  "sentiment": "Positive",
+  "query": "các bạn nhân viên rất dễ thương"
+ }
+]

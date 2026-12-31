@@ -1,0 +1,6 @@
+# Allow-list: the private corpus, models and .env files never enter the build context.
+**
+!requirements-ml.txt
+!requirements-ai.txt
+!scripts/*.py
+!relens/**/*.py

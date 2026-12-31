@@ -1,0 +1,13 @@
+# Search, answers, HTTP API and MCP server. No PyTorch: embeddings run on ONNX Runtime.
+-r requirements-ml.txt
+anthropic==2.25.0
+fastapi==0.142.2
+huggingface-hub==1.33.0
+mcp==2.4.1
+onnxruntime==1.32.0
+prometheus-client==0.26.0
+pydantic==2.14.4
+tokenizers==0.23.2
+uvicorn==0.58.0
+# Used by FastAPI's test client.
+httpx==0.28.1
