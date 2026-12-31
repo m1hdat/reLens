@@ -1,0 +1,19 @@
+# Tool settings only. The project runs from a clone and is not packaged.
+[tool.ruff]
+target-version = "py311"
+line-length = 130
+builtins = ["spark", "dbutils", "display"]      # provided by Databricks notebooks
+
+[tool.ruff.lint]
+select = ["E", "F", "B", "UP"]
+# Scripts add the repository to sys.path before importing it, hence E402.
+ignore = ["E402", "UP017"]
+
+[tool.ruff.lint.per-file-ignores]
+# Written before this configuration: only real defects are checked, not layout.
+"{scripts,dashboard,infra}/*" = ["E501", "E701", "E702", "E731", "E741", "B905"]
+"tests/{azure,integration}/*" = ["E501", "E701", "E702", "E731", "E741", "B905"]
+"tests/test_*" = ["E501", "E701", "E702", "E731", "E741", "B905"]
+# One row of phrases per aspect reads better as a table.
+"relens/synthetic.py" = ["E501"]
+"tests/ai/*" = ["E501"]
