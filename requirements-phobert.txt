@@ -1,0 +1,4 @@
+# Only for "relens.ml.phobert export": Vietnamese word segmentation for PhoBERT.
+# The Kaggle notebook installs its own packages.
+-r requirements-ml.txt
+pyvi==0.1.1
