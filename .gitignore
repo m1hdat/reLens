@@ -22,8 +22,6 @@ __pycache__/
 /PROGRESS.md
 /design-system/
 /docs/history/
-/docs/PORTFOLIO.md
-/docs/INTERVIEW.md
 /scripts/inspect_train.py
 
 # Developer-specific deployment configuration

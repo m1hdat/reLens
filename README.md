@@ -6,11 +6,16 @@ A review such as "Pin tụt nhanh nhưng camera chụp đẹp" praises the camer
 
 Python · SQL · PostgreSQL · PySpark · SQL Server · scikit-learn · ONNX Runtime · FastAPI · MCP · Claude API · Docker · GitHub Actions
 
-| Area | What is here | Measured result |
-|---|---|---|
-| Data engineering | Immutable builds, transactional loads, late and duplicate events, migrations, backup drill | 11,122 reviews / 36,368 annotations reconciled row by row; a restored dump matched the source hashes |
-| ML engineering | Aspect and sentiment model, ablation, registry with promotion gate and rollback, drift checks, batch scoring in SQL | Strict micro-F1 **0.762** on Test for the served model, **0.846** for a fine-tuned PhoBERT (majority baseline 0.288) |
-| AI engineering | Hybrid search, grounded answers checked in code, refusal, HTTP API, MCP server | Precision@10 0.77 against 0.60 for BM25, on 36 test queries |
+## Results
+
+| Measured | Result |
+|---|---|
+| Stored data against the source files | 11,122 reviews and 36,368 annotations match row by row |
+| Restored backup against the source database | Every table has the same row count and content hash |
+| Aspect and sentiment both right (strict micro-F1, 2,224 Test reviews) | **0.762** for the served model, **0.846** for a fine-tuned PhoBERT, 0.288 for a majority baseline |
+| The same reviews with accents removed | 0.751 for the served model, 0.818 for PhoBERT |
+| Relevant reviews among the first 10 found (36 Test queries) | **77%**, against 60% for BM25 keyword search |
+| Time per request on one laptop, median | 16 ms to classify, 26 ms to search, 69 ms to answer |
 
 ## Architecture
 

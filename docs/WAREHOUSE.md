@@ -151,6 +151,6 @@ Coverage includes snapshot rollback/recovery, full-row reconciliation and corrup
 
 `reports/warehouse_verification.json` records counts, timestamp, duration and code hashes; connection errors are redacted to error type/SQLSTATE. `.github/workflows/ci.yml` runs synthetic-fixture checks against PostgreSQL 17 and uploads this report. The [first hosted CI run](https://github.com/m1hdat/reLens/actions/runs/49055072904) passed on commit `f72ce192475d6052ddc34c371a889cc9d3d951c6`. See [Actions](https://github.com/m1hdat/reLens/actions/workflows/ci.yml) for later runs.
 
-## Portfolio explanation
+## Design summary
 
-Problem: make aspect/sentiment annotations auditable and reusable without silent duplication or partial loads. Contribution: immutable source/build lineage, normalized SQL schema, quality gates, transactional incremental ingestion and recovery evidence. Trade-off: full-row verification and in-memory fixture comparison are simple and strong for 11k reviews; larger sources would need chunked/hash-partitioned reconciliation. Limitation: benchmark data is static, the incremental source is synthetic, and the system has not been deployed to production.
+Problem: make aspect/sentiment annotations auditable and reusable without silent duplication or partial loads. Approach: immutable source/build lineage, normalized SQL schema, quality gates, transactional incremental ingestion and recovery evidence. Trade-off: full-row verification and in-memory fixture comparison are simple and strong for 11k reviews; larger sources would need chunked/hash-partitioned reconciliation. Limitation: benchmark data is static, the incremental source is synthetic, and the system has not been deployed to production.

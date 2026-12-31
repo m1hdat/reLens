@@ -2,7 +2,7 @@
 
 ## Purpose and evidence boundary
 
-This extension ports one bounded data product to the stack used by an Azure Data Engineer:
+This extension ports one bounded data product to an Azure data stack:
 review/aspect records become split-specific Parquet feature/target datasets, then an
 auditable SQL Server snapshot and annotation mart. The original PostgreSQL pipeline and
 dashboard remain independent.
@@ -172,7 +172,7 @@ confirm both stages reuse the published build. The local `check_azure_assets.py`
 JSON syntax, notebook Python syntax, parameter wiring and the success dependency only.
 It cannot validate RBAC, networking, an ARM deployment or cloud execution.
 
-## Limits and interview wording
+## Limits
 
 This is a training-dataset projection, not a trained ML model or an evaluator. Keeping
 splits separate does not resolve pre-existing cross-split duplicate candidates in the corpus.
@@ -186,11 +186,7 @@ transactional publish step. The SQL loader uses a Python TDS client rather than 
 distributed JDBC writes. Inserts are sent in batches of up to 1,000 statements while
 remaining inside one snapshot transaction.
 
-Defensible wording after local tests pass: "Implemented and locally verified a PySpark
-training-data pipeline with Parquet, transactional SQL Server loading and full-row quality
-checks; prepared Databricks notebooks and ADF orchestration for cloud validation."
-
-Do not describe ADF/Databricks as deployed or operated until the cloud run exists.
+The ADF template and the Databricks notebooks have not been deployed or run in the cloud.
 
 ## References
 
